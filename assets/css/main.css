@@ -1929,13 +1929,24 @@ input, select, textarea {
 			margin-bottom: 0.25em;
 		}
 
-		.box.style2 .image {
-			position: relative;
-			left: 2em;
-			top: 2em;
-			margin: -4em 0 4em -4em;
-			width: auto;
-		}
+	.box.style2 .image {
+		position: relative;
+		left: 2em;
+		top: 2em;
+		margin: -4em 0 4em -4em;
+		width: auto;
+	}
+
+	#work .row > div,
+	#background .row > div {
+		display: flex;
+	}
+
+	#work .row > div > .box,
+	#background .row > div > .box {
+		width: 100%;
+		height: 100%;
+	}
 
 /* Icons */
 
