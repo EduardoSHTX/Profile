@@ -1,0 +1,79 @@
+/* Work availability callout. Keep these additions separate from the template. */
+
+#top .availability {
+	margin-bottom: 1em;
+	font-size: 1em;
+	font-weight: 700;
+}
+
+#top .availability a {
+	display: inline-block;
+	padding: 0.4em 1em;
+	border: 1px solid #b5d7df;
+	border-radius: 2em;
+	background: #eaf5f8;
+	color: #236579;
+	text-decoration: none;
+}
+
+#top .availability a:hover {
+	background: #dceff4;
+	color: #174b5c !important;
+}
+
+#top .availability a:focus-visible,
+#opportunities a:focus-visible {
+	outline: 3px solid #236579;
+	outline-offset: 4px;
+}
+
+#opportunities {
+	padding: 4em 0;
+	background-color: #eaf5f8;
+	color: #535b60;
+	scroll-margin-top: 4em;
+}
+
+#opportunities header {
+	margin-bottom: 1.5em;
+}
+
+#opportunities .actions {
+	margin-bottom: 0;
+}
+
+#opportunities .resume-download {
+	margin: 1em 0 0;
+}
+
+#opportunities .resume-download a {
+	color: #236579;
+}
+
+#opportunities .button {
+	background: #236579;
+	text-shadow: none;
+}
+
+#opportunities .button:hover {
+	background: #1b5263;
+}
+
+@media screen and (max-width: 736px) {
+	#nav ul {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+	}
+
+	#nav a {
+		padding: 0 0.5em;
+		font-size: 0.9em;
+		white-space: nowrap;
+	}
+
+	#opportunities {
+		padding: 3em 0;
+	}
+}
