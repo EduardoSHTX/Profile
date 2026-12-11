@@ -42,6 +42,14 @@
 	margin-bottom: 0;
 }
 
+#opportunities .resume-download {
+	margin: 1em 0 0;
+}
+
+#opportunities .resume-download a {
+	color: #236579;
+}
+
 #opportunities .button {
 	background: #236579;
 	text-shadow: none;
