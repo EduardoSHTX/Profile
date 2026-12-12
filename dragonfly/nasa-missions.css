@@ -1,0 +1,76 @@
+:root {
+  color-scheme: dark;
+  font: 100%/1.6 system-ui, sans-serif;
+  color: #fff2df;
+  background: #100f15;
+  --line: #594638;
+  --accent: #ffbe80;
+  --muted: #e4d6cc;
+  --panel: #1b1720;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, .topbar, footer { width: min(calc(100% - 2rem), 72rem); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: #fff2df; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.25rem);
+  margin-block: 1.4rem 2.2rem;
+  padding: clamp(1rem, 4vw, 3.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 90% 22%, #7e4129 0%, #3b2330 36%, #1a1722 72%);
+}
+
+h1, h2, p, figure { margin: 0; }
+.eyebrow { color: #ffd2a0; text-transform: uppercase; letter-spacing: .12em; font-size: .875rem; }
+h1 { margin-block: .35rem .7rem; line-height: 1; font-size: clamp(2.8rem, 7vw, 6rem); letter-spacing: -.055em; }
+h2 { margin-bottom: .7rem; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; }
+.lede { max-width: 32ch; font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
+.status { color: #f4d7b8; margin-top: 1rem; }
+figure { min-width: 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: .55rem; }
+figcaption { margin-top: .45rem; color: var(--muted); font-size: .875rem; }
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+details { border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); }
+summary { cursor: pointer; padding: .9rem 1rem; color: var(--accent); }
+summary strong { display: block; color: #fff2df; font-size: 1.15rem; }
+details p { border-top: 1px solid var(--line); margin-inline: 1rem; padding-block: .75rem 1rem; color: var(--muted); }
+.update { margin-top: 2rem; }
+.update p { max-width: 72ch; color: var(--muted); }
+
+footer {
+  display: grid;
+  gap: .35rem;
+  margin-top: 2rem;
+  padding-block: 1rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+@media (max-width: 48rem) {
+  .hero, .timeline { grid-template-columns: minmax(0, 1fr); }
+}
