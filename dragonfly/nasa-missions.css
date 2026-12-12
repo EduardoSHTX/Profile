@@ -58,6 +58,17 @@ details { border: 1px solid var(--line); border-radius: .6rem; background: var(-
 summary { cursor: pointer; padding: .9rem 1rem; color: var(--accent); }
 summary strong { display: block; color: #fff2df; font-size: 1.15rem; }
 details p { border-top: 1px solid var(--line); margin-inline: 1rem; padding-block: .75rem 1rem; color: var(--muted); }
+.landing-area {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.landing-area p { max-width: 40ch; color: var(--muted); }
+.landing-area p + p { margin-top: .7rem; }
 .update { margin-top: 2rem; }
 .update p { max-width: 72ch; color: var(--muted); }
 
@@ -72,5 +83,5 @@ footer {
 }
 
 @media (max-width: 48rem) {
-  .hero, .timeline { grid-template-columns: minmax(0, 1fr); }
+  .hero, .timeline, .landing-area { grid-template-columns: minmax(0, 1fr); }
 }
