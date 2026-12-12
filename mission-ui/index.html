@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore five Apollo 11 milestones in an independent, interactive historical mission console.">
+  <meta name="color-scheme" content="dark">
+  <title>Apollo 11 | Mission Console</title>
+  <link rel="stylesheet" href="mission.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../">Back to portfolio</a>
+    <span class="mode">Historical simulation · No live telemetry</span>
+  </header>
+  <main>
+    <section class="overview" aria-labelledby="mission-title">
+      <div class="intro">
+        <p class="eyebrow">Mission console / July 1969</p>
+        <h1 id="mission-title">Apollo 11</h1>
+        <p class="lede">The first crewed Moon landing, from liftoff to recovery.</p>
+        <dl class="crew" aria-label="Apollo 11 crew">
+          <div><dt>Commander</dt><dd>Neil Armstrong</dd></div>
+          <div><dt>Command module pilot</dt><dd>Michael Collins</dd></div>
+          <div><dt>Lunar module pilot</dt><dd>Buzz Aldrin</dd></div>
+        </dl>
+      </div>
+      <figure class="archive">
+        <img src="apollo-11.jpg" alt="Buzz Aldrin on the Moon in his spacesuit, with Neil Armstrong reflected in his visor" fetchpriority="high">
+        <figcaption><span>Buzz Aldrin on the lunar surface</span><a href="https://images.nasa.gov/details/as11-40-5903">NASA / AS11-40-5903</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="timeline" aria-labelledby="timeline-title">
+      <header>
+        <h2 id="timeline-title">Mission timeline</h2>
+        <p>Select a milestone to open its event log. Dates and times are UTC.</p>
+      </header>
+      <ol class="events" role="list">
+        <li>
+          <details name="mission-event" open>
+            <summary><span>Launch</span><time datetime="1969-07-16T13:32Z">Jul 16</time></summary>
+            <div class="event-log">
+              <p class="eyebrow">Earth departure · 13:32 UTC</p>
+              <p>A Saturn V lifts off from Kennedy Space Center. After entering Earth orbit, the crew fires the upper stage again to head for the Moon.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details name="mission-event">
+            <summary><span>Lunar orbit</span><time datetime="1969-07-19">Jul 19</time></summary>
+            <div class="event-log">
+              <p class="eyebrow">Lunar arrival</p>
+              <p>Apollo 11 enters orbit around the Moon. Armstrong and Aldrin prepare to descend in <em>Eagle</em>, while Collins will remain in orbit aboard <em>Columbia</em>.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details name="mission-event">
+            <summary><span>Eagle lands</span><time datetime="1969-07-20T20:17Z">Jul 20</time></summary>
+            <div class="event-log">
+              <p class="eyebrow">Sea of Tranquility · 20:17 UTC</p>
+              <p>Armstrong and Aldrin land <em>Eagle</em> in the Sea of Tranquility. Armstrong radios Houston to confirm touchdown.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details name="mission-event">
+            <summary><span>First steps</span><time datetime="1969-07-21T02:56Z">Jul 21</time></summary>
+            <div class="event-log">
+              <p class="eyebrow">Lunar surface · 02:56 UTC</p>
+              <p>Armstrong becomes the first person to step onto the Moon. Aldrin joins him outside. In Houston, it is still the evening of July 20.</p>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details name="mission-event">
+            <summary><span>Splashdown</span><time datetime="1969-07-24">Jul 24</time></summary>
+            <div class="event-log">
+              <p class="eyebrow">Pacific Ocean</p>
+              <p><em>Columbia</em> splashes down in the Pacific off Hawaii, bringing all three astronauts home.</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <p>Independent portfolio demo, not an official NASA product. Event logs are summaries, not transcripts.</p>
+    <p>Mission sources: <a href="https://www.nasa.gov/mission/apollo-11/">NASA mission overview</a> · <a href="https://www.nasa.gov/history/july-20-1969-one-giant-leap-for-mankind/">NASA flight history</a></p>
+  </footer>
+</body>
+</html>
