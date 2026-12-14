@@ -10,6 +10,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/opportunities.css" />
+		<link rel="stylesheet" href="assets/css/hero-links.css" />
 	</head>
 	<body class="is-preload">
 
@@ -39,12 +40,22 @@
 							</header>
 							<p>My software engineering experience includes investigating issues across code, data, logs, and workflows, communicating clearly with different teams, and helping keep important systems dependable.</p>
 							<p>My background also includes climbing wall operations, route setting, outdoor trip support, and hands-on home projects, all of which have shaped a practical, safety-minded approach to learning and problem-solving.</p>
-							<ul class="actions">
-								<li><a href="https://www.linkedin.com/in/eduardos9856/" class="button large">LinkedIn</a></li>
-								<li><a href="#" onclick="copyEmail(event)" class="button large">Email</a></li>
-								<li><a href="https://eduardoarep.github.io/drones_Htx/" class="button large">Drone portfolio</a></li>
-								<li><a href="dragonfly/" class="button large">Dragonfly mission tracker</a></li>
-							</ul>
+							<div class="hero-links">
+								<section class="hero-link-group" aria-labelledby="hero-connect">
+									<h2 id="hero-connect">Connect</h2>
+									<ul>
+										<li><a class="primary-link" href="mailto:eduardo.salas.htx@gmail.com">Email <span aria-hidden="true">&rarr;</span></a></li>
+										<li><a href="https://www.linkedin.com/in/eduardos9856/">LinkedIn <span aria-hidden="true">&nearr;</span></a></li>
+									</ul>
+								</section>
+								<section class="hero-link-group" aria-labelledby="hero-explore">
+									<h2 id="hero-explore">Explore my work</h2>
+									<ul>
+										<li><a href="https://eduardoarep.github.io/drones_Htx/">Drone portfolio <span aria-hidden="true">&nearr;</span></a></li>
+										<li><a href="dragonfly/">Dragonfly mission tracker <span aria-hidden="true">&rarr;</span></a></li>
+									</ul>
+								</section>
+							</div>
 							<p>Greater Houston Area, TX &bull; (832) 290-1186 &bull; eduardo.salas.htx@gmail.com</p>
 						</div>
 					</div>
@@ -169,17 +180,6 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
-			<script>
-				function copyEmail(event) {
-					event.preventDefault();
-					const email = 'eduardo.salas.htx@gmail.com';
-					navigator.clipboard.writeText(email).then(function() {
-						alert('Email copied to clipboard: ' + email);
-					}).catch(function(err) {
-						console.error('Failed to copy: ', err);
-					});
-				}
-			</script>
 
 	</body>
 </html>
