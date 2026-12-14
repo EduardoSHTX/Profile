@@ -252,7 +252,7 @@ if (context) {
     refreshScene();
   }
 
-  if (!flat.closest('.view-controls').hidden) {
+  if (!document.querySelector('#journey-view-options').hidden) {
     flat.addEventListener('click', () => setView(false));
     perspective.addEventListener('click', () => setView(true));
     angle.addEventListener('input', refreshScene);

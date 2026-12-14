@@ -39,7 +39,8 @@
         <div class="journey">
           <p id="route-note">Illustrative route · Not to scale · Not telemetry or a calculated orbit</p>
           <div id="trajectory-player" hidden>
-            <div class="view-controls" hidden>
+            <div id="journey-view-options" hidden>
+              <div class="view-controls">
               <div class="map-modes" role="group" aria-label="Map view">
                 <button type="button" id="journey-2d" aria-pressed="true">2D</button>
                 <button type="button" id="journey-3d" aria-pressed="false">3D</button>
@@ -47,6 +48,7 @@
               <div class="camera-control" id="journey-camera" hidden>
                 <label for="journey-angle">Rotate view</label>
                 <input id="journey-angle" type="range" min="-55" max="55" value="24">
+              </div>
               </div>
             </div>
             <p id="scrub-help">Drag along the route or move the slider. Scroll over the focused map to scrub. Use the arrow keys for small moves or Home and End to jump.</p>
