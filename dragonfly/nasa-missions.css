@@ -68,6 +68,7 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
 
 #trajectory-map:active { cursor: grabbing; }
 .view-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .75rem; }
+.view-controls[hidden] { display: none; }
 .map-modes { display: flex; gap: .4rem; }
 .camera-control { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .9rem; }
 .camera-control[hidden] { display: none; }

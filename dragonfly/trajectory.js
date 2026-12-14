@@ -252,9 +252,11 @@ if (context) {
     refreshScene();
   }
 
-  flat.addEventListener('click', () => setView(false));
-  perspective.addEventListener('click', () => setView(true));
-  angle.addEventListener('input', refreshScene);
+  if (!flat.closest('.view-controls').hidden) {
+    flat.addEventListener('click', () => setView(false));
+    perspective.addEventListener('click', () => setView(true));
+    angle.addEventListener('input', refreshScene);
+  }
   for (const [key, file] of Object.entries(imageFiles)) {
     const image = new Image();
     image.addEventListener('load', () => {
