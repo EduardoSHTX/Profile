@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the planned milestones of NASA’s Dragonfly rotorcraft mission to Saturn’s moon Titan.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>Dragonfly | Mission Tracker</title>
   <link rel="stylesheet" href="nasa-missions.css">
 </head>
@@ -15,12 +15,12 @@
     <a href="../mission-ui/">Apollo 11 archive</a>
   </nav>
   <main>
-    <header class="hero">
+    <header class="hero container">
       <div class="mission">
-        <p class="eyebrow">Mission tracker / Saturn’s largest moon</p>
+        <p class="page-label">Mission tracker</p>
         <h1>Dragonfly</h1>
-        <p class="lede">A rotorcraft headed for Titan to study its chemistry and habitability.</p>
-        <p class="status">Future mission · Planning snapshot · No live telemetry</p>
+        <p class="lede">A NASA rotorcraft will study chemistry and habitability on Titan, Saturn’s largest moon.</p>
+        <p class="status">Planned mission · No live telemetry</p>
       </div>
       <figure>
         <img src="dragonfly-titan.png" width="1080" height="559" alt="Illustration of the Dragonfly rotorcraft flying above Titan’s orange dunes" fetchpriority="high">
@@ -28,29 +28,51 @@
       </figure>
     </header>
 
-    <section aria-labelledby="schedule">
-      <h2 id="schedule">Mission timeline</h2>
-      <div class="timeline">
-        <details open>
-          <summary><span>Launch</span><strong>No earlier than July 2028</strong></summary>
-          <p>NASA’s published launch window is a target, not a confirmed launch date.</p>
-        </details>
-        <details open>
-          <summary><span>Titan arrival</span><strong>Late 2034</strong></summary>
-          <p>After reaching Saturn’s system, Dragonfly is planned to descend through Titan’s atmosphere and land on the surface.</p>
-        </details>
-        <details open>
-          <summary><span>Surface science</span><strong>Planned 3.3-year mission</strong></summary>
-          <p>The rotorcraft is expected to sample different geological sites, including dunes and areas near Selk Crater, to investigate prebiotic chemistry.</p>
-        </details>
+    <section class="band" aria-labelledby="schedule">
+      <div class="container timeline">
+        <header>
+          <h2 id="schedule">Explore the journey</h2>
+          <p>From Earth to Titan’s dunes. Pick a phase or use the arrow keys to step through the mission.</p>
+        </header>
+        <fieldset class="journey" aria-describedby="route-note">
+          <legend>Mission phase</legend>
+          <p id="route-note">Illustrative sequence · Not to scale · No live position</p>
+          <div class="route" aria-hidden="true">
+            <span>Earth</span><span>Titan</span>
+          </div>
+          <div class="phase-options">
+            <label><input type="radio" name="phase" value="launch" aria-controls="phase-launch" checked> Launch</label>
+            <label><input type="radio" name="phase" value="cruise" aria-controls="phase-cruise"> Cruise</label>
+            <label><input type="radio" name="phase" value="descent" aria-controls="phase-descent"> Descent</label>
+            <label><input type="radio" name="phase" value="science" aria-controls="phase-science"> Surface</label>
+          </div>
+          <div class="phase-briefs">
+            <section id="phase-launch">
+              <h3>Leave Earth</h3>
+              <p><strong>No earlier than July 2028.</strong> NASA’s published launch window is a target, not a confirmed launch date.</p>
+            </section>
+            <section id="phase-cruise">
+              <h3>Cross the solar system</h3>
+              <p>Between launch and arrival, Dragonfly travels from Earth toward Saturn’s moon Titan. This diagram shows the order of phases, not orbital geometry, distance or elapsed time.</p>
+            </section>
+            <section id="phase-descent">
+              <h3>Descend to Titan</h3>
+              <p><strong>Late 2034 target.</strong> Dragonfly is planned to descend through Titan’s atmosphere and land in the dune field shown below.</p>
+            </section>
+            <section id="phase-science">
+              <h3>Fly, land, sample</h3>
+              <p><strong>Planned 3.3-year mission.</strong> The rotorcraft will fly between science sites to investigate prebiotic chemistry, including in the dunes and around Selk Crater.</p>
+            </section>
+          </div>
+        </fieldset>
       </div>
     </section>
 
-    <section class="landing-area" aria-labelledby="landing-title">
+    <section class="landing-area container" aria-labelledby="landing-title">
       <header>
         <h2 id="landing-title">Titan landing area</h2>
         <p>NASA plans to land Dragonfly in <strong>Ahmakiq Undae</strong>, a dune field south of <strong>Selk Crater</strong>. The map shows the approximate region, not a touchdown point or flight path.</p>
-        <p><a href="titan-landing-area.jpg">Open full-size landing-area map</a></p>
+        <a class="button" href="titan-landing-area.jpg">View full-size map</a>
       </header>
       <figure>
         <img src="titan-landing-area.jpg" width="1280" height="1267" loading="lazy" alt="Global inset locating the landing region on Titan, and a close-up with the dunes highlighted in purple and Selk Crater to the upper right">
@@ -58,14 +80,18 @@
       </figure>
     </section>
 
-    <section class="update" aria-labelledby="update-title">
-      <h2 id="update-title">Mission update</h2>
-      <p><time datetime="2026-11-24">November 24, 2026</time> — <a href="https://science.nasa.gov/missions/dragonfly/nasas-titan-bound-dragonfly-rotorcraft-gets-its-eyes/">NASA reported</a> that all seven DragonCam cameras had been installed, tested, and integrated by mid-November.</p>
+    <section class="band" aria-labelledby="update-title">
+      <div class="container update">
+        <h2 id="update-title">Mission update</h2>
+        <p><time datetime="2026-11-24">November 24, 2026</time> — <a href="https://science.nasa.gov/missions/dragonfly/nasas-titan-bound-dragonfly-rotorcraft-gets-its-eyes/">NASA reported</a> that all seven DragonCam cameras had been installed, tested, and integrated by mid-November.</p>
+      </div>
     </section>
   </main>
   <footer>
-    <p>Independent portfolio project, not an official NASA tracker. The schedule can change.</p>
-    <p><a href="https://science.nasa.gov/mission/dragonfly/">NASA Dragonfly mission overview</a> · Sources checked <time datetime="2026-12-12">December 12, 2026</time>.</p>
+    <div class="container">
+      <p>Independent portfolio project, not an official NASA tracker. The schedule can change.</p>
+      <p><a href="https://science.nasa.gov/mission/dragonfly/">NASA Dragonfly mission overview</a> · Sources checked <time datetime="2026-12-12">December 12, 2026</time>.</p>
+    </div>
   </footer>
 </body>
 </html>
