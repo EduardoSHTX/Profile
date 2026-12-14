@@ -9,28 +9,28 @@
 #top .availability a {
 	display: inline-block;
 	padding: 0.4em 1em;
-	border: 1px solid #b5d7df;
+	border: 1px solid var(--line);
 	border-radius: 2em;
-	background: #eaf5f8;
-	color: #236579;
+	background: var(--band);
+	color: var(--accent);
 	text-decoration: none;
 }
 
 #top .availability a:hover {
-	background: #dceff4;
-	color: #174b5c !important;
+	background: var(--accent-soft);
+	color: var(--accent-hover) !important;
 }
 
 #top .availability a:focus-visible,
 #opportunities a:focus-visible {
-	outline: 3px solid #236579;
+	outline: 3px solid var(--accent);
 	outline-offset: 4px;
 }
 
 #opportunities {
 	padding: 4em 0;
-	background-color: #eaf5f8;
-	color: #535b60;
+	background-color: var(--band);
+	color: var(--muted);
 	scroll-margin-top: 4em;
 }
 
@@ -47,16 +47,16 @@
 }
 
 #opportunities .resume-download a {
-	color: #236579;
+	color: var(--accent);
 }
 
 #opportunities .button {
-	background: #236579;
+	background: var(--accent);
 	text-shadow: none;
 }
 
 #opportunities .button:hover {
-	background: #1b5263;
+	background: var(--accent-hover);
 }
 
 @media screen and (max-width: 736px) {

@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  --portfolio-font: "Segoe UI", system-ui, sans-serif;
+  --text: #30263a;
+  --muted: #5b5065;
+  --paper: #fcfaff;
+  --panel: #fff;
+  --band: #f4eff9;
+  --line: #ddd1e8;
+  --accent: #65418b;
+  --accent-hover: #4c2d70;
+  --accent-soft: #eee4f7;
+  --focus: #7953a6;
+  --nav: #241831;
+  --on-dark: #faf3ff;
+  --dark-muted: #dfcfe9;
+  --radius: .75rem;
+}
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem .75rem;
+  padding: .5rem 1rem;
+  background: var(--nav);
+  color: var(--on-dark);
+}
+
+.topbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .8rem;
+  border-radius: .4rem;
+  color: var(--on-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar a:hover { background: var(--accent-hover); color: white; }
+.topbar a:focus-visible { outline-color: var(--dark-muted); outline-offset: 2px; }

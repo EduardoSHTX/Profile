@@ -1,16 +1,4 @@
-:root {
-  color-scheme: light;
-  font: 100%/1.7 "Open Sans", "Segoe UI", system-ui, sans-serif;
-  color: #3e3e3e;
-  background: #fff;
-  --muted: #535b60;
-  --band: #f7f7f7;
-  --line: #dedce1;
-  --accent: #5d3d77;
-  --accent-hover: #472b5d;
-  --accent-soft: #f0eaf5;
-  --nav: #282828;
-}
+:root { font: 100%/1.7 var(--portfolio-font); color: var(--text); background: var(--paper); }
 
 * { box-sizing: border-box; }
 body, h1, h2, p, figure { margin: 0; }
@@ -18,26 +6,6 @@ body, h1, h2, p, figure { margin: 0; }
 a { color: var(--accent); text-underline-offset: .2em; }
 a:hover { color: var(--accent-hover); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-.topbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .25rem .5rem;
-  padding: .5rem 1rem;
-  background: var(--nav);
-}
-
-.topbar a {
-  padding: .45rem .8rem;
-  border-radius: .4rem;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.topbar a:hover { background: #383838; }
-.topbar a:focus-visible { outline-color: #d7c4e8; outline-offset: 2px; }
 
 .hero {
   display: grid;
@@ -68,126 +36,58 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
   padding-block: clamp(2rem, 5vw, 3.75rem);
 }
 
-.timeline, .update { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.timeline { gap: 1rem; }
+.update { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 .landing-area { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .landing-area p { margin-top: .65rem; max-width: 37ch; color: var(--muted); }
 .update p { max-width: 67ch; color: var(--muted); }
 
 .timeline header p { margin-top: .65rem; color: var(--muted); }
 .journey {
-  --space-accent: #7654a4;
-  --space-selection: #eee7f8;
   min-width: 0;
-  margin: 0;
-  padding: clamp(.75rem, 3vw, 1.5rem);
-  border: 1px solid #d9cce8;
-  border-radius: .65rem;
-  background: #fcfaff;
+  padding: clamp(.85rem, 3vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
 
-.journey legend { padding-inline: .4rem; color: #523476; font-weight: 700; }
-#route-note { color: var(--muted); font-size: .875rem; }
-.route {
-  --phase-position: 0%;
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  margin-block: 1rem;
-  align-items: flex-start;
-  padding: 1.1rem .9rem 3rem;
-  border: 1px solid #553671;
-  border-radius: .45rem;
-  background:
-    radial-gradient(circle at 7px 9px, #d8baf3 0 1px, transparent 1.5px) 0 0 / 59px 43px,
-    radial-gradient(circle at 19px 15px, #9574b5 0 1px, transparent 1.5px) 0 0 / 73px 49px,
-    radial-gradient(ellipse at 82% 10%, #493063, transparent 70%),
-    #211530;
-  color: #faf3ff;
-  font-weight: 700;
+#route-note, #scrub-help { color: var(--muted); font-size: .875rem; }
+#route-note { font-weight: 650; }
+#scrub-help { margin-top: .3rem; }
+
+#trajectory-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: .75rem;
+  border-radius: var(--radius);
+  background: var(--nav);
+  cursor: grab;
+  touch-action: none;
 }
 
-.route span {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: .35rem;
-}
-
-.route span::before {
-  content: "";
-  width: 1.9rem;
-  aspect-ratio: 1;
-  border: 1px solid #c8a7e8;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 27%, #c8a7e8, #745096 58%, #35244d);
-}
-
-.route span:last-child::before {
-  background: radial-gradient(circle at 32% 27%, #e2c9f0, #906ab2 58%, #422950);
-}
-
-.route::before {
-  content: "";
-  position: absolute;
-  inset: auto .9rem 1.4rem;
-  border-top: 2px dashed #b88cdd;
-}
-
-.route::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 1.05rem;
-  width: .8rem;
-  aspect-ratio: 1;
-  margin-inline: .5rem;
-  left: clamp(0px, var(--phase-position), calc(100% - 1.8rem));
-  border: 2px solid #241831;
-  border-radius: 50%;
-  background: #f3ddff;
-  box-shadow: 0 0 0 2px #d8b1ff, 0 0 12px #d8b1ff;
-}
-
-.phase-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-  gap: .5rem;
-}
-
-.phase-options label {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
+#trajectory-map:active { cursor: grabbing; }
+.scrub-label { display: flex; justify-content: space-between; gap: .5rem; font-weight: 650; }
+#journey-percent { font-variant-numeric: tabular-nums; }
+#journey-progress { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); }
+.playback { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.playback button, .playback select {
   min-height: 44px;
-  padding: .4rem .55rem;
+  padding: .35rem .65rem;
   border: 1px solid var(--line);
   border-radius: .4rem;
-  cursor: pointer;
+  background: var(--band);
+  color: var(--text);
+  font: inherit;
 }
-
-.phase-options input { margin: 0; accent-color: var(--space-accent); }
-.phase-options label:hover, .phase-options label:focus-within,
-.phase-options label:has(:checked) {
-  border-color: var(--space-accent);
-  background: var(--space-selection);
-}
-
-.phase-briefs { margin-top: 1rem; }
+.playback button { cursor: pointer; font-weight: 650; }
+.playback button:hover:not(:disabled) { border-color: var(--accent); }
+.playback button[aria-pressed="true"] { background: var(--accent); color: white; }
+.playback button:disabled { color: var(--muted); background: var(--panel); cursor: default; }
+.playback label { color: var(--muted); font-size: .9rem; }
+.phase-briefs section { margin-top: 1rem; padding: .75rem 1rem; border-left: 2px solid var(--line); }
 .phase-briefs h3 { margin: 0 0 .2rem; }
 .phase-briefs p { color: var(--muted); }
-
-/* Without relational selectors, leave all four briefs visible. */
-@supports selector(:has(*)) {
-  .journey:has([value="cruise"]:checked) .route { --phase-position: 38%; }
-  .journey:has([value="descent"]:checked) .route { --phase-position: 80%; }
-  .journey:has([value="science"]:checked) .route { --phase-position: 100%; }
-  .journey:has([value="launch"]:checked) .phase-briefs section:not(#phase-launch),
-  .journey:has([value="cruise"]:checked) .phase-briefs section:not(#phase-cruise),
-  .journey:has([value="descent"]:checked) .phase-briefs section:not(#phase-descent),
-  .journey:has([value="science"]:checked) .phase-briefs section:not(#phase-science) {
-    display: none;
-  }
-}
-
 .button {
   display: inline-block;
   margin-top: 1.2rem;

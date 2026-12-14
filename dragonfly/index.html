@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the planned milestones of NASA’s Dragonfly rotorcraft mission to Saturn’s moon Titan.">
   <meta name="color-scheme" content="light">
   <title>Dragonfly | Mission Tracker</title>
+  <link rel="stylesheet" href="../assets/css/theme.css">
   <link rel="stylesheet" href="nasa-missions.css">
+  <script src="trajectory.js" defer></script>
 </head>
 <body>
   <nav class="topbar" aria-label="Portfolio">
@@ -32,19 +34,28 @@
       <div class="container timeline">
         <header>
           <h2 id="schedule">Explore the journey</h2>
-          <p>From Earth to Titan’s dunes. Pick a phase or use the arrow keys to step through the mission.</p>
+          <p>Fly from Earth to Titan’s dunes along an illustrative route.</p>
         </header>
-        <fieldset class="journey" aria-describedby="route-note">
-          <legend>Mission phase</legend>
-          <p id="route-note">Illustrative sequence · Not to scale · No live position</p>
-          <div class="route" aria-hidden="true">
-            <span>Earth</span><span>Titan</span>
-          </div>
-          <div class="phase-options">
-            <label><input type="radio" name="phase" value="launch" aria-controls="phase-launch" checked> Launch</label>
-            <label><input type="radio" name="phase" value="cruise" aria-controls="phase-cruise"> Cruise</label>
-            <label><input type="radio" name="phase" value="descent" aria-controls="phase-descent"> Descent</label>
-            <label><input type="radio" name="phase" value="science" aria-controls="phase-science"> Surface</label>
+        <div class="journey">
+          <p id="route-note">Illustrative route · Not to scale · Not telemetry or a calculated orbit</p>
+          <div id="trajectory-player" hidden>
+            <p id="scrub-help">Drag along the route or move the slider. Scroll over the focused map to scrub. Use the arrow keys for small moves or Home and End to jump.</p>
+            <canvas id="trajectory-map" width="900" height="500" tabindex="0"
+              aria-label="Illustrative Earth-to-Titan map. Use the journey slider for equivalent controls."
+              aria-describedby="route-note scrub-help"></canvas>
+            <label class="scrub-label" for="journey-progress">Journey progress <span id="journey-percent" aria-hidden="true">0%</span></label>
+            <input id="journey-progress" type="range" min="0" max="1000" value="0"
+              aria-describedby="route-note scrub-help">
+            <div class="playback" role="group" aria-label="Journey playback">
+              <button type="button" id="journey-reverse" aria-pressed="false">Reverse</button>
+              <button type="button" id="journey-pause" disabled>Pause</button>
+              <button type="button" id="journey-play" aria-pressed="false">Play</button>
+              <span><label for="journey-speed">Speed</label> <select id="journey-speed">
+                <option value="1">1×</option>
+                <option value="2" selected>2×</option>
+                <option value="8">8×</option>
+              </select></span>
+            </div>
           </div>
           <div class="phase-briefs">
             <section id="phase-launch">
@@ -53,7 +64,7 @@
             </section>
             <section id="phase-cruise">
               <h3>Cross the solar system</h3>
-              <p>Between launch and arrival, Dragonfly travels from Earth toward Saturn’s moon Titan. This diagram shows the order of phases, not orbital geometry, distance or elapsed time.</p>
+              <p>Between launch and arrival, Dragonfly travels from Earth toward Saturn’s moon Titan. The curved route shows neither mission orbital geometry, distance nor elapsed time.</p>
             </section>
             <section id="phase-descent">
               <h3>Descend to Titan</h3>
@@ -64,7 +75,7 @@
               <p><strong>Planned 3.3-year mission.</strong> The rotorcraft will fly between science sites to investigate prebiotic chemistry, including in the dunes and around Selk Crater.</p>
             </section>
           </div>
-        </fieldset>
+        </div>
       </div>
     </section>
 
