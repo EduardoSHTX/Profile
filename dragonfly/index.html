@@ -39,6 +39,16 @@
         <div class="journey">
           <p id="route-note">Illustrative route · Not to scale · Not telemetry or a calculated orbit</p>
           <div id="trajectory-player" hidden>
+            <div class="view-controls">
+              <div class="map-modes" role="group" aria-label="Map view">
+                <button type="button" id="journey-2d" aria-pressed="true">2D</button>
+                <button type="button" id="journey-3d" aria-pressed="false">3D</button>
+              </div>
+              <div class="camera-control" id="journey-camera" hidden>
+                <label for="journey-angle">Rotate view</label>
+                <input id="journey-angle" type="range" min="-55" max="55" value="24">
+              </div>
+            </div>
             <p id="scrub-help">Drag along the route or move the slider. Scroll over the focused map to scrub. Use the arrow keys for small moves or Home and End to jump.</p>
             <canvas id="trajectory-map" width="900" height="500" tabindex="0"
               aria-label="Illustrative Earth-to-Titan map. Use the journey slider for equivalent controls."
@@ -56,6 +66,15 @@
                 <option value="8">8×</option>
               </select></span>
             </div>
+            <details class="flight-credits">
+              <summary>Image credits</summary>
+              <p><a href="https://science.nasa.gov/svs/the-blue-marble-from-apollo-17-101/">Earth: Apollo 17 / NASA</a> ·
+                <a href="https://www.jpl.nasa.gov/images/pia06193-the-greatest-saturn-portrait-yet/">Saturn</a> and
+                <a href="https://www.jpl.nasa.gov/images/pia06230-cassinis-view-of-titan-natural-color-composite/">Titan: NASA/JPL/Space Science Institute</a> ·
+                <a href="https://science.nasa.gov/asset/hubble/hubble-deep-field-image-at-full-resolution/">Hubble Deep Field: R. Williams (STScI), HDF team and NASA</a> ·
+                <a href="https://www.nasa.gov/wp-content/uploads/2025/03/nasa-md-space-grant-panel-2-28-2025-final-clean-5081.pdf#page=13">Dragonfly: NASA mission concept</a>.
+                Images are composited; sizes and placement are illustrative.</p>
+            </details>
           </div>
           <div class="phase-briefs">
             <section id="phase-launch">

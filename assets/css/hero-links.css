@@ -74,6 +74,17 @@ body h1, body h2, body h3, body strong { color: var(--text); }
 }
 
 .hero-link-group a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hero-link-group a.mission-link {
+	border: 1px solid #43546e;
+	background:
+		radial-gradient(circle at 88% 22%, #c8b7ec 0 1px, transparent 2px),
+		radial-gradient(circle at 78% 68%, #a3c2df 0 1px, transparent 2px),
+		linear-gradient(116deg, var(--nav), #293650 75%, #37304b);
+	color: var(--on-dark);
+}
+.hero-link-group a.mission-link:hover,
+.hero-link-group a.mission-link:focus-visible { color: white !important; }
+.hero-link-group a.mission-link span { color: #d6c3ed; }
 .email-action button {
 	min-height: 44px;
 	padding: .35rem .65rem;

@@ -67,11 +67,18 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
 }
 
 #trajectory-map:active { cursor: grabbing; }
+.view-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .75rem; }
+.map-modes { display: flex; gap: .4rem; }
+.camera-control { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .9rem; }
+.camera-control[hidden] { display: none; }
+.camera-control input { min-height: 44px; max-width: 40vw; accent-color: var(--accent); }
+.flight-credits { margin-top: .65rem; font-size: .85rem; color: var(--muted); }
+.flight-credits summary { cursor: pointer; padding-block: .4rem; }
 .scrub-label { display: flex; justify-content: space-between; gap: .5rem; font-weight: 650; }
 #journey-percent { font-variant-numeric: tabular-nums; }
 #journey-progress { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); }
 .playback { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
-.playback button, .playback select {
+.playback button, .playback select, .map-modes button {
   min-height: 44px;
   padding: .35rem .65rem;
   border: 1px solid var(--line);
@@ -80,9 +87,9 @@ figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
   color: var(--text);
   font: inherit;
 }
-.playback button { cursor: pointer; font-weight: 650; }
+.playback button, .map-modes button { cursor: pointer; font-weight: 650; }
 .playback button:hover:not(:disabled) { border-color: var(--accent); }
-.playback button[aria-pressed="true"] { background: var(--accent); color: white; }
+.playback button[aria-pressed="true"], .map-modes button[aria-pressed="true"] { background: var(--accent); color: white; }
 .playback button:disabled { color: var(--muted); background: var(--panel); cursor: default; }
 .playback label { color: var(--muted); font-size: .9rem; }
 .phase-briefs section { margin-top: 1rem; padding: .75rem 1rem; border-left: 2px solid var(--line); }

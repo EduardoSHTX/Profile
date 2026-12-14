@@ -1,19 +1,20 @@
 :root {
   color-scheme: light;
   --portfolio-font: "Segoe UI", system-ui, sans-serif;
-  --text: #30263a;
-  --muted: #5b5065;
-  --paper: #fcfaff;
+  --text: #162536;
+  --muted: #495b6d;
+  --paper: #f8fafc;
   --panel: #fff;
-  --band: #f4eff9;
-  --line: #ddd1e8;
-  --accent: #65418b;
-  --accent-hover: #4c2d70;
-  --accent-soft: #eee4f7;
-  --focus: #7953a6;
-  --nav: #241831;
-  --on-dark: #faf3ff;
-  --dark-muted: #dfcfe9;
+  --band: #edf2f7;
+  --line: #d2dce6;
+  --accent: #22547d;
+  --accent-hover: #163d61;
+  --accent-soft: #e7eff7;
+  --focus: #735696;
+  --violet: #ad8bd5;
+  --nav: #101d2b;
+  --on-dark: #f0f5fc;
+  --dark-muted: #c9d6e6;
   --radius: .75rem;
 }
 
